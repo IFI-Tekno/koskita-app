@@ -1,0 +1,118 @@
+rules_version = '2';
+
+// Aturan keamanan KosKita (dokumen rancangan subbab 2.5 dan 3.2):
+// - penyewa hanya bisa membaca dan membuat pembayarannya sendiri,
+// - hanya pemilik kos terkait yang bisa mengubah status pembayaran,
+// - pembatasan akses ada di sini, bukan hanya di navigasi aplikasi.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function masuk() { return request.auth != null; }
+    function saya() { return request.auth.uid; }
+    function pemilikKos(kosId) { return get(/databases/$(database)/documents/kos/$(kosId)).data.ownerId == saya(); }
+    function hanyaUbah(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // Akun: nama, WA, peran, foto. Peran tidak bisa diganti setelah daftar.
+    match /users/{uid} {
+      allow read: if masuk() && (uid == saya() || resource.data.ownerId == saya());
+      allow create: if masuk() && uid == saya()
+        && request.resource.data.peran in ['penyewa', 'pemilik'];
+      allow update: if masuk() && (
+        (uid == saya() && request.resource.data.peran == resource.data.peran)
+        // pemilik memindahkan penyewanya ke kamar lain (persetujuan pindah kamar)
+        || (resource.data.ownerId == saya() && hanyaUbah(['kamarId']))
+      );
+    }
+
+    // Data kos: dibaca penyewa (info kamar, rekening tujuan), diubah hanya oleh pemiliknya.
+    match /kos/{kosId} {
+      allow read: if masuk();
+      allow create: if masuk() && request.resource.data.ownerId == saya();
+      allow update, delete: if masuk() && resource.data.ownerId == saya();
+    }
+
+    // Kode gabung: penyewa yang tahu kodenya bisa membaca satu dokumen; daftar kode tidak bisa dibaca.
+    match /kodeGabung/{kode} {
+      allow get: if masuk();
+      allow list: if false;
+      allow create: if masuk() && request.resource.data.ownerId == saya() && pemilikKos(request.resource.data.kosId);
+      allow delete: if masuk() && resource.data.ownerId == saya();
+    }
+
+    match /kamar/{kamarId} {
+      allow read: if masuk();
+      allow create: if masuk() && request.resource.data.ownerId == saya() && pemilikKos(request.resource.data.kosId);
+      allow delete: if masuk() && resource.data.ownerId == saya() && resource.data.tenantId == null;
+      allow update: if masuk() && (
+        resource.data.ownerId == saya()
+        // penyewa menempati kamar kosong lewat kode gabung
+        || (resource.data.tenantId == null && request.resource.data.tenantId == saya()
+            && hanyaUbah(['tenantId', 'tenantNama', 'tenantSejak']))
+      );
+    }
+
+    // Tagihan: satu dokumen per kamar per bulan (ID tetap, contoh kamar07_2026-11).
+    match /tagihan/{id} {
+      // resource == null: tagihan bulan ini belum terbit (aplikasi lalu menerbitkannya).
+      allow read: if masuk() && (resource == null || resource.data.tenantId == saya() || resource.data.ownerId == saya());
+      allow create: if masuk() && (
+        pemilikKos(request.resource.data.kosId)
+        || (request.resource.data.tenantId == saya()
+            && get(/databases/$(database)/documents/kamar/$(request.resource.data.kamarId)).data.tenantId == saya()
+            && request.resource.data.status == 'terbit')
+      );
+      allow update: if masuk() && (
+        resource.data.ownerId == saya()
+        || (resource.data.tenantId == saya() && (
+              // kirim bukti transfer / catat tunai -> menunggu konfirmasi
+              (request.resource.data.status == 'menunggu' && hanyaUbah(['status', 'paymentId', 'metode']))
+              // bayar digital mode simulasi -> langsung lunas, hanya bila pembayarannya memang digital & lunas
+              || (request.resource.data.status == 'lunas'
+                  && hanyaUbah(['status', 'paymentId', 'metode', 'dibayarPada', 'dendaDibayar'])
+                  && getAfter(/databases/$(database)/documents/pembayaran/$(request.resource.data.paymentId)).data.metode == 'digital'
+                  && getAfter(/databases/$(database)/documents/pembayaran/$(request.resource.data.paymentId)).data.tenantId == saya())
+           ))
+      );
+    }
+
+    // Pembayaran: penyewa membuat miliknya sendiri; hanya pemilik terkait yang mengubah status.
+    match /pembayaran/{id} {
+      allow read: if masuk() && (resource.data.tenantId == saya() || resource.data.ownerId == saya());
+      allow create: if masuk() && request.resource.data.tenantId == saya()
+        && pemilikKosId(request.resource.data.kosId, request.resource.data.ownerId)
+        && (request.resource.data.status == 'menunggu'
+            || (request.resource.data.status == 'lunas' && request.resource.data.metode == 'digital'));
+      allow update: if masuk() && resource.data.ownerId == saya()
+        && hanyaUbah(['status', 'alasan', 'diputuskan', 'noKuitansi']);
+    }
+
+    function pemilikKosId(kosId, ownerId) {
+      return get(/databases/$(database)/documents/kos/$(kosId)).data.ownerId == ownerId;
+    }
+
+    // Pengajuan: dibuat penyewa, diputuskan pemilik. Penyewa boleh membatalkan selama masih menunggu.
+    match /pengajuan/{id} {
+      allow read: if masuk() && (resource.data.tenantId == saya() || resource.data.ownerId == saya());
+      allow create: if masuk() && request.resource.data.tenantId == saya()
+        && request.resource.data.status == 'menunggu'
+        && pemilikKosId(request.resource.data.kosId, request.resource.data.ownerId);
+      allow update: if masuk() && resource.data.ownerId == saya();
+      allow delete: if masuk() && resource.data.tenantId == saya() && resource.data.status == 'menunggu';
+    }
+
+    // Chat per penyewa: hanya penyewa dan pemilik kosnya.
+    match /chat/{threadId} {
+      allow read: if masuk() && (resource == null || resource.data.tenantId == saya() || resource.data.ownerId == saya());
+      allow create, update: if masuk() && (request.resource.data.tenantId == saya() || request.resource.data.ownerId == saya());
+
+      match /pesan/{pesanId} {
+        function thread() { return get(/databases/$(database)/documents/chat/$(threadId)).data; }
+        allow read: if masuk() && (!exists(/databases/$(database)/documents/chat/$(threadId))
+          || thread().tenantId == saya() || thread().ownerId == saya());
+        allow create: if masuk() && request.resource.data.dari == saya()
+          && (getAfter(/databases/$(database)/documents/chat/$(threadId)).data.tenantId == saya()
+              || getAfter(/databases/$(database)/documents/chat/$(threadId)).data.ownerId == saya());
+      }
+    }
+  }
+}

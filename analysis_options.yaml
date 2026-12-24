@@ -1,0 +1,9 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+  errors:
+    # Flutter 3.47+ menandai package:flutter/material.dart sebagai deprecated (pindah ke paket material_ui).
+    # Masih berfungsi penuh; peringatan ini disembunyikan supaya hasil analisis bersih.
+    deprecated_member_use: ignore

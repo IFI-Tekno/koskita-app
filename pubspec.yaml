@@ -1,0 +1,49 @@
+name: koskita
+description: KosKita, aplikasi mobile pengelolaan tagihan dan pembayaran kos.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  firebase_core: ^5.3.0
+  firebase_auth: ^7.2.0
+  cloud_firestore: ^7.3.0
+  provider: ^6.1.2
+  image_picker: ^1.2.4
+  permission_handler: ^13.1.1
+  intl: any
+  shared_preferences: ^2.5.6
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.0
+  share_plus: ^13.3.1
+  url_launcher: ^6.3.3
+  pdf: ^3.14.0
+  printing: ^6.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  # Plus Jakarta Sans (SIL Open Font License 1.1), sama dengan font prototype. Dibundel supaya tidak perlu internet.
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
