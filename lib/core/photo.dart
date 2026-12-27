@@ -1,5 +1,5 @@
-import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -60,6 +60,8 @@ class PhotoPicker {
   }
 
   static Future<_Izin> _izinKamera(BuildContext context) async {
+    // Di browser, izin kamera diminta oleh browser sendiri saat kamera dibuka.
+    if (kIsWeb) return _Izin.ok;
     var status = await Permission.camera.status;
     if (status.isGranted) return _Izin.ok;
     status = await Permission.camera.request();

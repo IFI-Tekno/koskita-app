@@ -121,3 +121,14 @@ flutter run
 ```
 
 Intro hanya tampil sekali. Untuk melihatnya lagi, hapus data aplikasi KosKita di pengaturan HP (atau uninstal lalu pasang ulang).
+
+
+## Mencoba di Chrome
+
+```
+flutter create . --platforms=web --project-name koskita
+dart pub global run flutterfire_cli:flutterfire configure --project=koskita-app-d96c0 --platforms=android,web
+flutter run -d chrome
+```
+
+Di browser, pengingat notifikasi tidak aktif dan tombol kamera membuka pemilih file. Tekan F12 lalu Ctrl+Shift+M untuk tampilan ukuran HP.

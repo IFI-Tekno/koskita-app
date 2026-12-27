@@ -84,6 +84,7 @@ class Pengingat {
 
   /// Minta izin notifikasi (Android 13+).
   static Future<bool> mintaIzin() async {
+    if (kIsWeb) return false;
     await init();
     final android = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     return await android?.requestNotificationsPermission() ?? true;
