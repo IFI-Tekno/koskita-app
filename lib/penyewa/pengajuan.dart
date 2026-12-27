@@ -74,9 +74,9 @@ class _AjukanKeringananState extends State<AjukanKeringanan> {
     appBar: AppBar(title: const Text('Ajukan Keringanan')),
     body: KView(
       children: [
-        KCard.col([const H2('Ajukan Keringanan'), Muted('Tagihan ${namaBulan(widget.t.bulan)} · ${rp(widget.t.total)}')]),
-        KCard.col([
-          const Text('Jenis keringanan', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+        Muted('Untuk tagihan ${namaBulan(widget.t.bulan)} sebesar ${rp(widget.t.total)}. Ibu Kos meninjau pengajuanmu sebelum memutuskan.'),
+        const SizedBox(height: 4),
+        KSection(title: 'Jenis keringanan', spacing: 10, children: [
           KChoice(
             value: 'Perpanjangan waktu bayar',
             group: jenis,
@@ -111,7 +111,7 @@ class _AjukanKeringananState extends State<AjukanKeringanan> {
               }
             },
           ),
-          KField(label: 'Alasan', controller: alasan, maxLines: 4, hint: 'Misalnya: uang kiriman terlambat masuk.'),
+          KField(label: 'Alasan', controller: alasan, maxLines: 4, hint: 'Ceritakan singkat kenapa butuh keringanan'),
           Muted('Dikirim ke Ibu Kos untuk ditinjau. Bila disetujui, denda ditangguhkan sampai ${tgl(tanggal)}.'),
           KButton.primary('Kirim ke Ibu Kos', busy: kirim, onPressed: _kirim),
         ]),

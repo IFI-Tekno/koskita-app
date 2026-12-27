@@ -26,6 +26,9 @@ class K {
   static const stepOff = Color(0xFFDEDBCE);
   static const dangerLine = Color(0xFFE8C6C3);
   static const dangerBg = Color(0xFFFFF8F7);
+  // Label kunci kamar: krem kertas, sengaja beda dari kuning status Menunggu.
+  static const tag = Color(0xFFFBF6EA);
+  static const tagLine = Color(0xFFD3C8AE);
 
   static const font = 'PlusJakartaSans';
 
@@ -92,7 +95,8 @@ ThemeData buildTheme() {
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: false,
-      titleSpacing: 4,
+      // 16 px supaya judul sejajar dengan isi layar (padding 16).
+      titleSpacing: 16,
       foregroundColor: K.ink,
       titleTextStyle: const TextStyle(fontFamily: K.font, fontSize: 18, fontWeight: FontWeight.w700, color: K.ink, letterSpacing: -.2),
     ),

@@ -60,21 +60,23 @@ class _DaftarKamarState extends State<DaftarKamar> {
                   sub: semua.isEmpty ? 'Tambahkan kamar lewat tombol + di atas.' : 'Coba pilih Semua.',
                 ),
               for (final l in lantai)
-                KCard.col([
-                  H3('Lantai $l'),
-                  KList([
+                KSection(title: 'Lantai $l', spacing: 0, children: [
+                  KCard(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    child: KList([
                     for (final k in list.where((k) => k.lantai == l))
                       KListItem(
-                        leading: KAvatar(k.nomor),
-                        title: 'Kamar ${k.nomor}',
-                        subtitle: k.terisi ? k.tenantNama : 'Kosong · kode ${k.kode}',
+                        leading: KunciKamar(k.nomor, tinggi: 28),
+                        title: k.terisi ? k.tenantNama : 'Kosong',
+                        subtitle: k.terisi ? 'Terisi' : 'Kode gabung ${k.kode}',
                         trailing: Text(
                           rp(k.sewa),
                           style: const TextStyle(fontWeight: FontWeight.w600, fontFeatures: [FontFeature.tabularFigures()]),
                         ),
                         onTap: () => buka(context, FormKamar(d, kamar: k)),
                       ),
-                  ]),
+                    ]),
+                  ),
                 ]),
             ],
           );

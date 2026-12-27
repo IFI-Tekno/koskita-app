@@ -98,7 +98,8 @@ class _PembayaranMasukState extends State<PembayaranMasuk> {
                     KList([
                       for (final t in ini)
                         KListItem(
-                          title: 'Kamar ${t.kamarNomor} · ${t.tenantNama}',
+                          leading: KunciKamar(t.kamarNomor, tinggi: 28),
+                          title: t.tenantNama,
                           subtitle: rp(t.lunas ? t.total + t.dendaDibayar : t.totalDenganDenda()),
                           trailing: badgeTagihan(t),
                         ),
@@ -477,7 +478,8 @@ class _RiwayatPemilikState extends State<RiwayatPemilik> {
               child: KList([
                 for (final t in list)
                   KListItem(
-                    title: 'Kamar ${t.kamarNomor} · ${t.tenantNama}',
+                    leading: KunciKamar(t.kamarNomor, tinggi: 28),
+                    title: t.tenantNama,
                     subtitle: [
                       if (t.dibayarPada != null) 'dibayar ${tglPendek(t.dibayarPada!)}',
                       if (t.metode != null) t.metode!,

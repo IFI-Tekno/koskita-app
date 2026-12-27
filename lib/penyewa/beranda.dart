@@ -6,6 +6,7 @@ import '../core/logic.dart';
 import '../core/models.dart';
 import '../core/reminders.dart';
 import '../core/repo.dart';
+import '../core/theme.dart';
 import '../core/widgets.dart';
 import 'bayar.dart';
 import 'pengajuan.dart';
@@ -99,17 +100,28 @@ class BerandaKonten extends StatelessWidget {
   Widget build(BuildContext context) {
     return KView(
       children: [
-        KCard.col([
-          Eyebrow('Halo, ${namaDepan(d.u.nama)}'),
-          Row(
+        // Kepala beranda: sapaan dan label kunci kamar (motif KosKita), tanpa kartu.
+        Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 4),
+          child: Row(
             children: [
               Expanded(
-                child: Text('Kamar ${d.kamar.nomor} · ${d.kos.nama}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Muted('Halo, ${namaDepan(d.u.nama)}'),
+                    const SizedBox(height: 2),
+                    Text(
+                      '${d.kos.nama} · Lantai ${d.kamar.lantai}',
+                      style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, letterSpacing: -.2),
+                    ),
+                  ],
+                ),
               ),
-              Muted('Lantai ${d.kamar.lantai}'),
+              KunciKamar(d.kamar.nomor, tinggi: 38),
             ],
           ),
-        ]),
+        ),
         KCard.col(tint: true, [
           Row(
             children: [
@@ -124,11 +136,16 @@ class BerandaKonten extends StatelessWidget {
         ]),
         _banner(t),
         ..._aksi(context, t),
-        KCard.col([
-          const H3('Pengingat'),
-          Muted('Ibu Kos mengingatkan sebelum jatuh tempo. Atur kapan pengingat muncul di ponselmu.'),
-          KButton.secondary('Atur pengingat', onPressed: () => buka(context, const NotifPenyewa())),
-        ]),
+        KCard(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+          child: KListItem(
+            leading: const Icon(Icons.notifications_none, color: K.secondary),
+            title: 'Atur pengingat',
+            subtitle: 'Kapan pengingat jatuh tempo muncul di ponselmu',
+            chevron: true,
+            onTap: () => buka(context, const NotifPenyewa()),
+          ),
+        ),
       ],
     );
   }

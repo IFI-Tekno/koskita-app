@@ -22,15 +22,24 @@ class KosSaya extends StatelessWidget {
       id: 'ajuan-penyewa/${d.u.uid}',
       builder: (context, ajuan) => KView(
         children: [
-          FotoPlaceholder('Foto ${d.kos.nama}'),
+          FotoPlaceholder('Foto ${d.kos.nama} belum diunggah'),
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(d.kos.nama, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -.3)),
+                    const SizedBox(height: 2),
+                    Muted('Lantai ${d.kamar.lantai} · ${d.kos.alamat}'),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              KunciKamar(d.kamar.nomor, tinggi: 38),
+            ],
+          ),
           KCard.col([
-            Row(
-              children: [
-                Expanded(child: H2('Kamar ${d.kamar.nomor}')),
-                KBadge('Lantai ${d.kamar.lantai}', BadgeKind.neutral),
-              ],
-            ),
-            Muted('${d.kos.nama}, ${d.kos.alamat}'),
             KvRows([
               KvRow('Sewa per bulan', rp(d.kamar.sewa)),
               KvRow('Air', rp(d.kamar.air)),

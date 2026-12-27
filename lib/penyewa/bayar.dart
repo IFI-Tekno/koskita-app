@@ -37,8 +37,8 @@ class _MetodeBayarState extends State<MetodeBayar> {
             Muted('Tagihan ${namaBulan(t.bulan)} · jatuh tempo ${tgl(t.jatuhTempo)}'),
             if (t.denda() > 0) Muted('Termasuk denda ${rp(t.denda())}.'),
           ]),
-          KCard.col([
-            const H3('Pilih metode'),
+          const SizedBox(height: 4),
+          KSection(title: 'Pilih metode', spacing: 10, children: [
             KChoice(
               value: 'digital',
               group: metode,
@@ -117,17 +117,10 @@ class _BayarDigitalState extends State<BayarDigital> {
         KCard.col(tint: true, [const Eyebrow('Total pembayaran'), Amount(widget.t.totalDenganDenda())]),
         KCard.col(align: CrossAxisAlignment.center, [
           Center(
-            child: Container(
-              width: 168,
-              height: 168,
-              decoration: BoxDecoration(
-                border: Border.all(color: K.line),
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: const Icon(Icons.qr_code_2, size: 120, color: K.accent),
-            ),
+            // Gambar QR contoh (mode simulasi), hitam seperti QR sungguhan, tanpa bingkai tambahan di dalam kartu.
+            child: const Icon(Icons.qr_code_2, size: 168, color: K.ink, semanticLabel: 'Kode QR simulasi'),
           ),
-          const Center(child: H3('Kode QR')),
+          const Center(child: H3('Kode QR simulasi')),
           const Muted('Pindai dengan aplikasi bank atau e-wallet. Berlaku sampai 23.59 hari ini.', align: TextAlign.center),
           const Center(child: Muted('Nomor virtual account')),
           Container(
@@ -236,8 +229,8 @@ class _UnggahBuktiState extends State<UnggahBukti> {
             ]),
             KButton.secondary('Salin nomor rekening', icon: Icons.copy_rounded, onPressed: () => salin(context, k.noRekening)),
           ]),
-          KCard.col([
-            const Text('Foto bukti transfer', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 4),
+          KSection(title: 'Foto bukti transfer', spacing: 10, children: [
             if (foto == null)
               InkWell(
                 onTap: _pilihFoto,

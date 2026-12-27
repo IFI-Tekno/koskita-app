@@ -69,14 +69,15 @@ class _SetupDataKosState extends State<SetupDataKos> {
           const StepsBar(1, 3),
           const H2('Ceritakan tentang kosmu'),
           const Muted('Data ini tampil di aplikasi penyewa.'),
-          KCard.col([
-            KField(label: 'Nama pemilik', controller: pemilik, hint: 'Ibu Sari Wulandari', validator: _wajib),
-            KField(label: 'Nama kos', controller: nama, hint: 'Kos Melati', validator: _wajib),
-            KField(label: 'Alamat', controller: alamat, hint: 'Jl. Contoh No. 12, Condongcatur', validator: _wajib),
-            KField(label: 'Fasilitas bersama', controller: fasilitas),
+          const SizedBox(height: 4),
+          KSection(children: [
+            KField(label: 'Nama pemilik', controller: pemilik, hint: 'Nama yang dikenal penyewa', validator: _wajib),
+            KField(label: 'Nama kos', controller: nama, hint: 'Nama di papan kos', validator: _wajib),
+            KField(label: 'Alamat', controller: alamat, hint: 'Jalan, nomor, dan kelurahan', validator: _wajib),
+            KField(label: 'Fasilitas bersama', controller: fasilitas, hint: 'Pisahkan dengan koma'),
           ]),
-          KCard.col([
-            const H3('Aturan tagihan'),
+          const _Pemisah(),
+          KSection(title: 'Aturan tagihan', children: [
             KField(
               label: 'Tagihan jatuh tempo tiap tanggal',
               controller: tempo,
@@ -103,10 +104,9 @@ class _SetupDataKosState extends State<SetupDataKos> {
               validator: _wajib,
             ),
           ]),
-          KCard.col([
-            const H3('Rekening tujuan transfer'),
-            const Muted('Ditampilkan ke penyewa di halaman unggah bukti transfer.'),
-            KField(label: 'Nama bank', controller: bank, hint: 'Bank Contoh', validator: _wajib),
+          const _Pemisah(),
+          KSection(title: 'Rekening tujuan transfer', sub: 'Ditampilkan ke penyewa di halaman unggah bukti transfer.', children: [
+            KField(label: 'Nama bank', controller: bank, hint: 'Nama bank atau e-wallet', validator: _wajib),
             KField(label: 'No. rekening', controller: rek, keyboard: TextInputType.number, validator: _wajib),
             KField(label: 'Atas nama', controller: atasNama, validator: _wajib),
           ]),
@@ -301,28 +301,46 @@ class SetupKodeGabung extends StatelessWidget {
         const StepsBar(3, 3),
         const H2('Bagikan kode ke penyewa'),
         const Muted('Satu kode untuk satu kamar. Penyewa memasukkannya saat pertama membuka KosKita.'),
-        for (final k in kamar)
-          KCard(
-            child: Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+        KCard(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          child: Column(
+            children: [
+              for (var i = 0; i < kamar.length; i++)
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  decoration: i < kamar.length - 1 ? const BoxDecoration(border: Border(bottom: BorderSide(color: K.line))) : null,
+                  child: Row(
                     children: [
-                      Eyebrow('Kamar ${k.nomor}, Lantai ${k.lantai}'),
-                      const SizedBox(height: 4),
-                      Text(k.kode, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: 2)),
+                      KunciKamar(kamar[i].nomor),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              kamar[i].kode,
+                              style: const TextStyle(
+                                fontSize: 19,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 2,
+                                fontFeatures: [FontFeature.tabularFigures()],
+                              ),
+                            ),
+                            Eyebrow('Lantai ${kamar[i].lantai}'),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Salin kode kamar ${kamar[i].nomor}',
+                        icon: const Icon(Icons.copy_rounded, color: K.secondary),
+                        onPressed: () => salin(context, kamar[i].kode),
+                      ),
                     ],
                   ),
                 ),
-                IconButton(
-                  tooltip: 'Salin kode ${k.kode}',
-                  icon: const Icon(Icons.copy_rounded, color: K.secondary),
-                  onPressed: () => salin(context, k.kode),
-                ),
-              ],
-            ),
+            ],
           ),
+        ),
         const Muted('Kode juga bisa dilihat kapan saja di menu Kamar.'),
         BtnRow([
           KButton.secondary(
@@ -341,4 +359,11 @@ class SetupKodeGabung extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// Garis tipis pemisah antarbagian formulir panjang.
+class _Pemisah extends StatelessWidget {
+  const _Pemisah();
+  @override
+  Widget build(BuildContext context) => const Padding(padding: EdgeInsets.symmetric(vertical: 6), child: Divider());
 }

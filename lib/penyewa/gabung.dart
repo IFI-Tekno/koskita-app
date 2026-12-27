@@ -69,10 +69,10 @@ class _GabungKodeState extends State<GabungKode> {
         const StepsBar(1, 3),
         const H2('Masukkan kode gabung'),
         const Muted('Kode terdiri dari 6 huruf atau angka, dibagikan oleh Ibu Kos.'),
-        KCard.col([
-          const Text('Kode gabung', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
+        const SizedBox(height: 4),
+        KSection(spacing: 12, children: [
           SizedBox(
-            height: 56,
+            height: 60,
             child: Stack(
               children: [
                 Row(
@@ -158,15 +158,17 @@ class _IsiDataDiriState extends State<IsiDataDiri> {
         children: [
           const StepsBar(2, 3),
           const H2('Isi data diri'),
-          KCard.col([
+          const Muted('Ibu Kos melihat data ini di daftar penyewa.'),
+          const SizedBox(height: 4),
+          KSection(children: [
             KField(
               label: 'Nama lengkap',
               controller: nama,
-              hint: 'Dewi Lestari',
+              hint: 'Nama sesuai KTP',
               validator: (v) => (v ?? '').trim().length < 2 ? 'Isi nama lengkap' : null,
             ),
             KField(label: 'Nomor WhatsApp', controller: wa, readOnly: true, helper: 'Sesuai nomor saat mendaftar.'),
-            KField(label: 'Kampus atau tempat kerja', controller: kampus, hint: 'Universitas Contoh'),
+            KField(label: 'Kampus atau tempat kerja', controller: kampus, hint: 'Boleh dikosongkan'),
             KButton.primary(
               'Lanjut',
               onPressed: () {
@@ -195,15 +197,25 @@ class InfoKamar extends StatelessWidget {
     body: KView(
       children: [
         const StepsBar(3, 3),
-        FotoPlaceholder('Foto kamar ${kamar.nomor}'),
+        FotoPlaceholder('Foto kamar ${kamar.nomor} belum diunggah'),
+        Row(
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(kos.nama, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, letterSpacing: -.3)),
+                  const SizedBox(height: 2),
+                  Muted('Lantai ${kamar.lantai} · ${kos.alamat}'),
+                ],
+              ),
+            ),
+            const SizedBox(width: 12),
+            KunciKamar(kamar.nomor, tinggi: 38),
+          ],
+        ),
         KCard.col([
-          Row(
-            children: [
-              Expanded(child: H2('Kamar ${kamar.nomor}')),
-              KBadge('Lantai ${kamar.lantai}', BadgeKind.neutral),
-            ],
-          ),
-          Muted('${kos.nama}, ${kos.alamat}'),
+          const Eyebrow('Biaya per bulan'),
           KvRows([
             KvRow('Sewa kamar', rp(kamar.sewa)),
             KvRow('Air', rp(kamar.air)),
@@ -216,30 +228,30 @@ class InfoKamar extends StatelessWidget {
           ),
         ]),
         if (kamar.fasilitas.isNotEmpty || kos.fasilitasBersama.isNotEmpty)
-          KCard.col([
-            const H3('Fasilitas'),
-            if (kamar.fasilitas.isNotEmpty) Text(kamar.fasilitas),
-            if (kos.fasilitasBersama.isNotEmpty) Muted('Bersama: ${kos.fasilitasBersama}'),
-          ]),
-        KCard(
-          child: Row(
+          KSection(
+            title: 'Fasilitas',
+            spacing: 4,
             children: [
-              KAvatar(inisial(kos.namaPemilik)),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(kos.namaPemilik, style: const TextStyle(fontWeight: FontWeight.w700)),
-                    Muted('Pemilik ${kos.nama}'),
-                  ],
-                ),
-              ),
-              const Icon(Icons.chat_bubble_outline, color: K.accent),
+              if (kamar.fasilitas.isNotEmpty) Text(kamar.fasilitas),
+              if (kos.fasilitasBersama.isNotEmpty) Muted('Bersama: ${kos.fasilitasBersama}'),
             ],
           ),
+        // Kontak pemilik hanya informasi di langkah ini; chat baru tersedia setelah bergabung.
+        Row(
+          children: [
+            KAvatar(inisial(kos.namaPemilik)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(kos.namaPemilik, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  const Muted('Bisa kamu chat dari menu Chat setelah bergabung.'),
+                ],
+              ),
+            ),
+          ],
         ),
-        const Muted('Setelah bergabung, kamu bisa chat Ibu Kos dari menu Chat.'),
         KButton.primary(
           'Masuk ke Beranda',
           onPressed: () async {

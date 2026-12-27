@@ -80,6 +80,7 @@ void main() {
   testWidgets('03 kode gabung', (t) => shot(t, '03-kode-gabung', const GabungKode(), sebelum: () async {
         await t.enterText(find.byType(TextField), 'K7M4QZ');
         await t.pump(const Duration(milliseconds: 300));
+        await t.pump(const Duration(milliseconds: 300));
       }));
   testWidgets('04 info kamar', (t) => shot(t, '04-info-kamar', InfoKamar(kamar: kamar, kos: kos, nama: 'Dewi Lestari', kampus: '')));
   testWidgets('05 beranda', (t) => shot(t, '05-beranda',

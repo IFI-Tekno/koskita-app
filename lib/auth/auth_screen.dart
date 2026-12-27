@@ -63,20 +63,23 @@ class _AuthScreenState extends State<AuthScreen> {
     body: SafeArea(
       child: KView(
         children: [
-          const SizedBox(height: 4),
-          KCard(
-            tint: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: gap([
-                const Eyebrow('KosKita'),
-                Text(
-                  daftar ? 'Buat akun KosKita' : 'Masuk untuk lihat tagihan kosmu',
-                  style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -.2),
-                ),
-                const Muted('Tagihan, bukti bayar, dan pengajuan tersimpan di satu tempat.'),
-              ], 10),
-            ),
+          const SizedBox(height: 20),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'KosKita',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: K.accent, letterSpacing: -.2),
+              ),
+              const SizedBox(height: 18),
+              Text(
+                daftar ? 'Buat akun KosKita' : 'Masuk untuk lihat tagihan kosmu',
+                style: const TextStyle(fontSize: 26, height: 1.2, fontWeight: FontWeight.w700, letterSpacing: -.4),
+              ),
+              const SizedBox(height: 8),
+              const Muted('Tagihan, bukti bayar, dan pengajuan tersimpan di satu tempat.'),
+              const SizedBox(height: 8),
+            ],
           ),
           KSeg<bool>(
             options: const [(false, 'Masuk'), (true, 'Daftar')],
@@ -112,8 +115,9 @@ class _AuthScreenState extends State<AuthScreen> {
               ],
             ),
           ],
-          KCard.col([
-            KField(label: 'Nomor WhatsApp', controller: wa, hint: '0812 3456 7890', keyboard: TextInputType.phone),
+          const SizedBox(height: 2),
+          KSection(children: [
+            KField(label: 'Nomor WhatsApp', controller: wa, hint: 'Nomor yang aktif di WhatsApp', keyboard: TextInputType.phone),
             KField(
               label: 'Kata sandi',
               controller: sandi,

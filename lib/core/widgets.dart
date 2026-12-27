@@ -200,12 +200,12 @@ class KButton extends StatelessWidget {
           minimumSize: WidgetStatePropertyAll(Size(0, quiet ? 44 : 48)),
           padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: quiet ? 8 : 16)),
           backgroundColor: WidgetStateProperty.resolveWith((s) {
-            if (s.contains(WidgetState.disabled)) return _kind == _BtnKind.primary ? K.accent.withValues(alpha: .45) : bg;
+            if (s.contains(WidgetState.disabled)) return _kind == _BtnKind.primary ? K.neutralBg : bg;
             if (s.contains(WidgetState.pressed) && _kind == _BtnKind.primary) return K.accentDark;
             return bg;
           }),
           foregroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.disabled) ? (_kind == _BtnKind.primary ? Colors.white : K.muted) : fg,
+            (s) => s.contains(WidgetState.disabled) ? K.muted : fg,
           ),
           shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(K.rControl), side: side)),
           textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: K.font, fontWeight: FontWeight.w600, fontSize: 15)),
@@ -315,7 +315,7 @@ class KBanner extends StatelessWidget {
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(K.rCard)),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(K.rControl)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -800,7 +800,7 @@ class ToggleRow extends StatelessWidget {
   );
 }
 
-/// Area foto kos/kamar (.kv-photo).
+/// Area foto kamar saat belum ada foto: bidang netral dengan keterangan jujur, tanpa gradien hiasan.
 class FotoPlaceholder extends StatelessWidget {
   final String text;
   const FotoPlaceholder(this.text, {super.key});
@@ -809,20 +809,92 @@ class FotoPlaceholder extends StatelessWidget {
     height: 120,
     alignment: Alignment.center,
     decoration: BoxDecoration(
+      color: K.neutralBg,
       borderRadius: BorderRadius.circular(K.rCard),
-      border: Border.all(color: K.line),
-      gradient: const LinearGradient(
-        begin: Alignment(-0.34, -0.94),
-        end: Alignment(0.34, 0.94),
-        colors: [Color(0xFFDCE7DB), Color(0xFFC8D7CB), Color(0xFFE9E4D4)],
-        stops: [0, .6, 1],
-      ),
     ),
-    child: Text(
-      text,
-      style: const TextStyle(color: K.accent, fontWeight: FontWeight.w600, fontSize: 13),
+    child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        const Icon(Icons.photo_camera_outlined, color: K.muted),
+        const SizedBox(height: 6),
+        Text(text, style: const TextStyle(color: K.muted, fontWeight: FontWeight.w600, fontSize: 13)),
+      ],
     ),
   );
+}
+
+/// Bagian layar tanpa bingkai: judul, keterangan, lalu isinya.
+/// Dipakai untuk formulir supaya kolom isian tidak terbungkus kartu di dalam kartu.
+class KSection extends StatelessWidget {
+  final String? title;
+  final String? sub;
+  final List<Widget> children;
+  final double spacing;
+  const KSection({super.key, this.title, this.sub, required this.children, this.spacing = 14});
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (title != null) H3(title!),
+      if (sub != null) ...[const SizedBox(height: 4), Muted(sub!)],
+      if (title != null || sub != null) const SizedBox(height: 12),
+      ...gap(children, spacing),
+    ],
+  );
+}
+
+/// Motif KosKita: label gantungan kunci kamar dengan lubang ring di kiri.
+/// Muncul di setiap tempat yang menyebut satu kamar, supaya nomor kamar terbaca sebagai benda, bukan teks biasa.
+class KunciKamar extends StatelessWidget {
+  final String nomor;
+  final double tinggi;
+  const KunciKamar(this.nomor, {super.key, this.tinggi = 32});
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: 'Kamar $nomor',
+    excludeSemantics: true,
+    child: CustomPaint(
+      painter: _LabelKunci(),
+      child: Container(
+        height: tinggi,
+        constraints: BoxConstraints(minWidth: tinggi * 1.9),
+        padding: EdgeInsets.only(left: tinggi * .62, right: tinggi * .32),
+        alignment: Alignment.center,
+        child: Text(
+          nomor,
+          style: TextStyle(
+            fontSize: tinggi * .47,
+            height: 1,
+            fontWeight: FontWeight.w800,
+            color: K.ink,
+            letterSpacing: .2,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+class _LabelKunci extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final h = size.height;
+    final badan = RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(h * .3));
+    final lubang = Rect.fromCircle(center: Offset(h * .32, h / 2), radius: h * .11);
+    final bentuk = Path.combine(PathOperation.difference, Path()..addRRect(badan), Path()..addOval(lubang));
+    canvas.drawPath(bentuk, Paint()..color = K.tag);
+    final garis = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2
+      ..color = K.tagLine;
+    canvas.drawRRect(badan.deflate(.6), garis);
+    canvas.drawOval(lubang, garis);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 /// Pesan singkat di bawah layar (toast di prototype).
