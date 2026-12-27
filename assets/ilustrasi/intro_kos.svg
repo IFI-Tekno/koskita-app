@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210">
+  <circle cx="214" cy="52" r="26" fill="#F3E3C2"/>
+  <ellipse cx="140" cy="186" rx="122" ry="12" fill="#E4EFE5"/>
+  <!-- bangunan kos dua lantai -->
+  <path d="M56 84 L130 42 L204 84 Z" fill="#C9785A"/>
+  <path d="M56 84 L130 42 L204 84" fill="none" stroke="#1C1C1A" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="66" y="84" width="128" height="100" fill="#FBF6EA" stroke="#1C1C1A" stroke-width="2.5"/>
+  <line x1="66" y1="133" x2="194" y2="133" stroke="#1C1C1A" stroke-width="2.5"/>
+  <rect x="62" y="130" width="136" height="6" rx="2" fill="#1F5E4A"/>
+  <!-- pintu lantai 2 -->
+  <g stroke="#1C1C1A" stroke-width="2.2">
+    <rect x="80" y="96" width="22" height="34" rx="2" fill="#2F4858"/>
+    <rect x="119" y="96" width="22" height="34" rx="2" fill="#2F4858"/>
+    <rect x="158" y="96" width="22" height="34" rx="2" fill="#E9DCC0"/>
+  </g>
+  <!-- pintu lantai 1 -->
+  <g stroke="#1C1C1A" stroke-width="2.2">
+    <rect x="80" y="146" width="22" height="38" rx="2" fill="#2F4858"/>
+    <rect x="119" y="146" width="22" height="38" rx="2" fill="#1F5E4A"/>
+    <rect x="158" y="146" width="22" height="38" rx="2" fill="#2F4858"/>
+  </g>
+  <g fill="#FBF6EA">
+    <circle cx="97" cy="114" r="1.8"/><circle cx="136" cy="114" r="1.8"/><circle cx="97" cy="166" r="1.8"/><circle cx="136" cy="166" r="1.8"/><circle cx="175" cy="166" r="1.8"/>
+  </g>
+  <circle cx="175" cy="114" r="1.8" fill="#1C1C1A"/>
+  <!-- tanaman -->
+  <path d="M38 184 q-4 -22 6 -34 q6 14 -2 34z" fill="#2E7D62"/>
+  <path d="M44 184 q4 -20 16 -26 q-2 16 -12 26z" fill="#1F5E4A"/>
+  <path d="M32 172 h22 l-3 14 h-16z" fill="#C9785A" stroke="#1C1C1A" stroke-width="2"/>
+  <!-- label kunci kamar 07, tergantung pada ring -->
+  <circle cx="226" cy="104" r="11" fill="none" stroke="#1C1C1A" stroke-width="2.5"/>
+  <g transform="rotate(14 232 140)">
+    <rect x="210" y="114" width="44" height="66" rx="12" fill="#FBF6EA" stroke="#1C1C1A" stroke-width="2.5"/>
+    <circle cx="232" cy="126" r="4.5" fill="#F8F9F4" stroke="#1C1C1A" stroke-width="2.2"/>
+    <text x="232" y="162" text-anchor="middle" font-family="PlusJakartaSans" font-weight="800" font-size="20" fill="#1C1C1A">07</text>
+  </g>
+</svg>

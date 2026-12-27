@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koskita/core/grafik.dart';
 import 'package:koskita/core/logic.dart';
 
 void main() {
@@ -61,5 +62,16 @@ void main() {
   test('rentang nomor kamar', () {
     expect(nomorKamarRentang(1, 3), ['01', '02', '03']);
     expect(nomorKamarRentang(5, 2), isEmpty);
+  });
+
+  test('bulanTerakhir melewati pergantian tahun', () {
+    expect(bulanTerakhir('2027-02', 4), ['2026-11', '2026-12', '2027-01', '2027-02']);
+  });
+
+  test('rpSingkat untuk label diagram', () {
+    expect(rpSingkat(940000), '940rb');
+    expect(rpSingkat(2820000), '2,8jt');
+    expect(rpSingkat(4000000), '4jt');
+    expect(rpSingkat(12500000), '13jt');
   });
 }

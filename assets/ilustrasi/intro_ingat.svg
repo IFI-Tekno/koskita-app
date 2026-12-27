@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 210">
+  <ellipse cx="140" cy="188" rx="118" ry="11" fill="#E4EFE5"/>
+  <!-- kalender -->
+  <rect x="40" y="50" width="104" height="122" rx="14" fill="#FBF6EA" stroke="#1C1C1A" stroke-width="2.5"/>
+  <path d="M40 64 a14 14 0 0 1 14 -14 h76 a14 14 0 0 1 14 14 v14 h-104z" fill="#1F5E4A" stroke="#1C1C1A" stroke-width="2.5"/>
+  <rect x="62" y="40" width="6" height="20" rx="3" fill="#1C1C1A"/>
+  <rect x="116" y="40" width="6" height="20" rx="3" fill="#1C1C1A"/>
+  <g fill="#D3C8AE">
+    <rect x="54" y="92" width="12" height="10" rx="3"/><rect x="72" y="92" width="12" height="10" rx="3"/><rect x="90" y="92" width="12" height="10" rx="3"/><rect x="108" y="92" width="12" height="10" rx="3"/><rect x="126" y="92" width="8" height="10" rx="3"/>
+    <rect x="54" y="110" width="12" height="10" rx="3"/><rect x="72" y="110" width="12" height="10" rx="3"/><rect x="108" y="110" width="12" height="10" rx="3"/><rect x="126" y="110" width="8" height="10" rx="3"/>
+    <rect x="54" y="128" width="12" height="10" rx="3"/><rect x="72" y="128" width="12" height="10" rx="3"/><rect x="90" y="128" width="12" height="10" rx="3"/><rect x="108" y="128" width="12" height="10" rx="3"/>
+    <rect x="54" y="146" width="12" height="10" rx="3"/><rect x="72" y="146" width="12" height="10" rx="3"/>
+  </g>
+  <circle cx="96" cy="115" r="12" fill="none" stroke="#C9785A" stroke-width="3"/>
+  <text x="96" y="120" text-anchor="middle" font-family="PlusJakartaSans" font-weight="800" font-size="12" fill="#1C1C1A">10</text>
+  <!-- lonceng -->
+  <g transform="rotate(12 120 60)">
+    <path d="M150 74 a20 20 0 0 1 40 0 v18 l8 10 h-56 l8 -10z" fill="#E9C46A" stroke="#1C1C1A" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="170" cy="108" r="6" fill="#1C1C1A"/>
+    <rect x="167" y="48" width="6" height="8" rx="3" fill="#1C1C1A"/>
+  </g>
+  <!-- gelembung chat -->
+  <path d="M164 122 h76 a12 12 0 0 1 12 12 v18 a12 12 0 0 1 -12 12 h-56 l-14 10 v-10 h-6 a12 12 0 0 1 -12 -12 v-18 a12 12 0 0 1 12 -12z" fill="#fff" stroke="#1C1C1A" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="166" y="134" width="56" height="5" rx="2.5" fill="#D3C8AE"/>
+  <rect x="166" y="146" width="40" height="5" rx="2.5" fill="#D3C8AE"/>
+  <path d="M196 158 h48 a10 10 0 0 1 10 10 v4 a10 10 0 0 1 -10 10 h-6 v8 l-11 -8 h-31 a10 10 0 0 1 -10 -10 v-4 a10 10 0 0 1 10 -10z" fill="#1F5E4A" stroke="#1C1C1A" stroke-width="2.4" stroke-linejoin="round"/>
+  <rect x="198" y="167" width="34" height="5" rx="2.5" fill="#CFE0D3"/>
+</svg>

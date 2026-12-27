@@ -5,11 +5,12 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
 import 'auth/auth_screen.dart';
+import 'auth/intro.dart';
+import 'core/ilustrasi.dart';
 import 'core/reminders.dart';
 import 'core/repo.dart';
 import 'core/session.dart';
 import 'core/theme.dart';
-import 'core/widgets.dart';
 import 'firebase_options.dart';
 import 'pemilik/setup.dart';
 import 'pemilik/shell.dart';
@@ -54,9 +55,9 @@ class RootGate extends StatelessWidget {
     final s = context.watch<Session>();
     final Widget child;
     if (s.loading) {
-      child = const Scaffold(key: ValueKey('loading'), body: Memuat());
+      child = const SplashKosKita(key: ValueKey('loading'));
     } else if (s.user == null) {
-      child = const AuthScreen(key: ValueKey('auth'));
+      child = const PintuMasuk(key: ValueKey('auth'), masuk: AuthScreen());
     } else if (s.profile == null) {
       // Akun baru: data profil sedang dibuat. Tombol keluar untuk jaga-jaga kalau tidak kunjung muncul.
       child = Scaffold(

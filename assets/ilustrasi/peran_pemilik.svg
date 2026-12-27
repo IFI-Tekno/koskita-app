@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96">
+  <ellipse cx="60" cy="90" rx="46" ry="5" fill="#E4EFE5"/>
+  <!-- rumah kecil di belakang -->
+  <path d="M66 40 l22 -16 l22 16z" fill="#C9785A" stroke="#1C1C1A" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="70" y="40" width="36" height="48" fill="#FBF6EA" stroke="#1C1C1A" stroke-width="2"/>
+  <rect x="80" y="62" width="14" height="26" rx="1.5" fill="#1F5E4A" stroke="#1C1C1A" stroke-width="1.8"/>
+  <rect x="76" y="46" width="10" height="10" fill="#2F4858" stroke="#1C1C1A" stroke-width="1.6"/>
+  <rect x="92" y="46" width="10" height="10" fill="#2F4858" stroke="#1C1C1A" stroke-width="1.6"/>
+  <!-- ibu kos -->
+  <path d="M14 92 v-14 a28 24 0 0 1 56 0 v14z" fill="#1F5E4A" stroke="#1C1C1A" stroke-width="2"/>
+  <path d="M30 60 q12 12 24 0" fill="#E9DCC0" stroke="#1C1C1A" stroke-width="1.8"/>
+  <rect x="36" y="48" width="12" height="10" fill="#C98E66" stroke="#1C1C1A" stroke-width="1.8"/>
+  <ellipse cx="42" cy="36" rx="18" ry="19" fill="#D9A27A" stroke="#1C1C1A" stroke-width="2"/>
+  <!-- rambut bersanggul -->
+  <circle cx="42" cy="13" r="8" fill="#3A2C26" stroke="#1C1C1A" stroke-width="1.8"/>
+  <path d="M24 38 c-2 -20 12 -24 18 -24 c8 0 20 4 18 24 c-2 -8 -8 -14 -18 -14 c-10 0 -16 6 -18 14z" fill="#3A2C26" stroke="#1C1C1A" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="35" cy="38" r="2" fill="#1C1C1A"/><circle cx="49" cy="38" r="2" fill="#1C1C1A"/>
+  <path d="M36 46 q6 5 12 0" fill="none" stroke="#1C1C1A" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="30" cy="44" r="3" fill="#E58E73" opacity=".5"/><circle cx="54" cy="44" r="3" fill="#E58E73" opacity=".5"/>
+</svg>

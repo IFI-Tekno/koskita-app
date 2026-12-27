@@ -48,6 +48,12 @@ Semua status selalu berlabel teks, bukan warna saja.
 - Placeholder menjelaskan isinya ("Nama sesuai KTP"), bukan contoh data palsu.
 - Tombol utama yang belum aktif memakai abu netral, bukan hijau pucat.
 
+## Ilustrasi, intro, dan diagram (aplikasi Flutter)
+
+- Ilustrasi orisinal di `assets/ilustrasi/` (SVG), palet sama dengan aplikasi ditambah terakota atap `#C9785A` dan kuning koin `#E9C46A` khusus ilustrasi. Tokoh: anak kos (penyewa) dan Ibu Kos bersanggul.
+- Dipakai di: intro 3 layar (sekali tampil), kartu peran Daftar, pilihan metode bayar, layar Lunas, lembar "Bukti terkirim", Pengajuan terkirim, dan semua empty state.
+- Diagram selalu menjawab satu pertanyaan yang tertulis di judulnya: donut status sewa bulan ini, batang uang sewa masuk 6 bulan, strip ketepatan bayar penyewa, tabel rekap per bulan dan per kamar. Angka dihitung dari data Firestore, tanpa angka contoh.
+
 ## Ikon
 
 - Lucide, garis 2 px, 24 px, mengikuti tagihan/kos/uang (rumah, kuitansi, jam, chat, dompet, kunci, tetes air, wifi).

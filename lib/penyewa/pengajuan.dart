@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import '../core/format.dart';
+import '../core/ilustrasi.dart';
 import '../core/models.dart';
 import '../core/repo.dart';
 import '../core/theme.dart';
@@ -131,11 +132,13 @@ class PengajuanTerkirim extends StatelessWidget {
     appBar: AppBar(title: const Text('Pengajuan'), automaticallyImplyLeading: false),
     body: KView(
       children: [
-        const KBanner(
-          'Ibu Kos akan meninjau pengajuanmu. Kamu mendapat kabar setelah ada keputusan.',
-          kind: BannerKind.ok,
-          icon: Icons.check,
+        const Center(child: Ilustrasi(Gambar.terkirim, height: 150)),
+        const Text(
+          'Pengajuan terkirim',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -.3),
         ),
+        const Muted('Ibu Kos akan meninjau pengajuanmu. Kamu mendapat kabar setelah ada keputusan.', align: TextAlign.center),
         KCard.col([
           H2(judul),
           KvRows([for (final (a, b) in baris) KvRow(a, b, eyebrow: true)]),

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200">
+  <ellipse cx="140" cy="184" rx="112" ry="11" fill="#E4EFE5"/>
+  <!-- percikan -->
+  <g fill="#E9C46A"><circle cx="52" cy="60" r="4"/><circle cx="232" cy="48" r="5"/><circle cx="222" cy="112" r="3.5"/></g>
+  <g stroke="#C9785A" stroke-width="3" stroke-linecap="round"><path d="M66 36 l6 6"/><path d="M212 74 l8 -4"/><path d="M48 120 l8 2"/></g>
+  <!-- tubuh -->
+  <path d="M96 184 v-30 a44 40 0 0 1 88 0 v30z" fill="#1F5E4A" stroke="#1C1C1A" stroke-width="2.5"/>
+  <path d="M128 118 l12 16 l12 -16" fill="#FBF6EA" stroke="#1C1C1A" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- leher dan kepala -->
+  <rect x="132" y="104" width="16" height="16" fill="#E2A97E" stroke="#1C1C1A" stroke-width="2.2"/>
+  <ellipse cx="140" cy="80" rx="30" ry="32" fill="#EDBA90" stroke="#1C1C1A" stroke-width="2.5"/>
+  <!-- rambut -->
+  <path d="M108 82 c-6 -34 22 -48 40 -42 c18 2 30 18 24 40 c-6 -12 -18 -20 -34 -20 c-10 0 -20 6 -30 22z" fill="#2B2320" stroke="#1C1C1A" stroke-width="2.4" stroke-linejoin="round"/>
+  <!-- wajah -->
+  <circle cx="129" cy="84" r="3" fill="#1C1C1A"/><circle cx="151" cy="84" r="3" fill="#1C1C1A"/>
+  <path d="M130 96 q10 9 20 0" fill="none" stroke="#1C1C1A" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="122" cy="94" r="4.5" fill="#E58E73" opacity=".55"/><circle cx="158" cy="94" r="4.5" fill="#E58E73" opacity=".55"/>
+  <!-- lengan kanan terangkat memegang struk -->
+  <path d="M176 150 q22 -18 26 -48" fill="none" stroke="#1C1C1A" stroke-width="16" stroke-linecap="round"/>
+  <path d="M176 150 q22 -18 26 -48" fill="none" stroke="#1F5E4A" stroke-width="11" stroke-linecap="round"/>
+  <g transform="rotate(12 206 76)">
+    <path d="M190 40 h34 v56 l-5.6 -4 l-5.6 4 l-5.6 -4 l-5.6 4 l-5.6 -4 l-6 4z" fill="#FBF6EA" stroke="#1C1C1A" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="207" cy="62" r="10" fill="#1F5E4A"/>
+    <path d="M202 62 l4 4 l7 -8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="196" y="78" width="22" height="3" rx="1.5" fill="#D3C8AE"/>
+  </g>
+  <circle cx="202" cy="100" r="8" fill="#EDBA90" stroke="#1C1C1A" stroke-width="2.2"/>
+</svg>

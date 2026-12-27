@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../common/chat.dart';
 import '../common/kuitansi.dart';
 import '../core/format.dart';
+import '../core/ilustrasi.dart';
 import '../core/models.dart';
 import '../core/photo.dart';
 import '../core/repo.dart';
@@ -41,6 +42,7 @@ class _MetodeBayarState extends State<MetodeBayar> {
           KSection(title: 'Pilih metode', spacing: 10, children: [
             KChoice(
               value: 'digital',
+              gambar: const Ilustrasi(Gambar.metodeDigital, height: 44),
               group: metode,
               onChanged: (v) => setState(() => metode = v),
               title: 'Bayar digital',
@@ -48,6 +50,7 @@ class _MetodeBayarState extends State<MetodeBayar> {
             ),
             KChoice(
               value: 'transfer',
+              gambar: const Ilustrasi(Gambar.metodeTransfer, height: 44),
               group: metode,
               onChanged: (v) => setState(() => metode = v),
               title: 'Unggah bukti transfer',
@@ -55,6 +58,7 @@ class _MetodeBayarState extends State<MetodeBayar> {
             ),
             KChoice(
               value: 'tunai',
+              gambar: const Ilustrasi(Gambar.metodeTunai, height: 44),
               group: metode,
               onChanged: (v) => setState(() => metode = v),
               title: 'Bayar tunai',
@@ -202,8 +206,14 @@ class _UnggahBuktiState extends State<UnggahBukti> {
     try {
       await Repo.kirimPembayaran(widget.t, metode: 'transfer', foto: foto, tanggalTransfer: tanggal);
       if (!mounted) return;
-      toast(context, 'Bukti terkirim. Menunggu konfirmasi Ibu Kos.');
-      keAwal(context);
+      await lembarBerhasil(
+        context,
+        gambar: Gambar.terkirim,
+        judul: 'Bukti transfer terkirim',
+        isi: 'Ibu Kos akan mengecek bukti ini. Status tagihan berubah jadi Lunas setelah dikonfirmasi.',
+        tombol: 'Kembali ke Beranda',
+      );
+      if (mounted) keAwal(context);
     } catch (e) {
       if (mounted) {
         setState(() => kirim = false);
@@ -323,8 +333,14 @@ class _BayarTunaiState extends State<BayarTunai> {
               try {
                 await Repo.kirimPembayaran(t, metode: 'tunai');
                 if (!context.mounted) return;
-                toast(context, 'Pembayaran tunai dicatat, menunggu konfirmasi Ibu Kos.');
-                keAwal(context);
+                await lembarBerhasil(
+                  context,
+                  gambar: Gambar.terkirim,
+                  judul: 'Pembayaran tunai dicatat',
+                  isi: 'Ibu Kos akan mengonfirmasi setelah menerima uangnya. Kuitansi muncul di Riwayat setelah lunas.',
+                  tombol: 'Kembali ke Beranda',
+                );
+                if (context.mounted) keAwal(context);
               } catch (e) {
                 if (context.mounted) {
                   setState(() => kirim = false);
@@ -405,16 +421,18 @@ class LunasScreen extends StatelessWidget {
     appBar: AppBar(title: const Text('Lunas')),
     body: KView(
       children: [
-        KCard.col(tint: true, [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-            child: const Icon(Icons.check, color: K.accent),
-          ),
-          H2('Pembayaran ${namaBulan(p.bulan)} sudah dikonfirmasi.'),
-          const Muted('Kuitansi digital tersimpan di Riwayat.'),
-        ]),
+        const Center(child: Ilustrasi(Gambar.sukses, height: 170)),
+        Column(
+          children: [
+            Text(
+              'Hore, ${namaBulan(p.bulan)} lunas!',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, letterSpacing: -.3),
+            ),
+            const SizedBox(height: 6),
+            const Muted('Ibu Kos sudah mengonfirmasi pembayaranmu. Kuitansi digital tersimpan di Riwayat.', align: TextAlign.center),
+          ],
+        ),
         KCard(
           child: KvRows([
             KvRow('Metode', p.namaMetode, eyebrow: true),

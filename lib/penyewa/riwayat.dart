@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../common/kuitansi.dart';
 import '../core/format.dart';
+import '../core/grafik.dart';
 import '../core/models.dart';
 import '../core/repo.dart';
 import '../core/widgets.dart';
@@ -44,6 +45,7 @@ class _RiwayatPenyewaState extends State<RiwayatPenyewa> {
             final list = semua.where(_cocok).toList();
             return KView(
               children: [
+                if (semua.isNotEmpty) KetepatanBayar(semua, bulanIni: d.bulanIni),
                 KSeg<_Filter>(
                   options: const [
                     (_Filter.semua, 'Semua'),
@@ -183,4 +185,26 @@ class _KartuBayar extends StatelessWidget {
         ),
       ),
   ]);
+}
+
+/// Diagram "Seberapa tepat waktu aku membayar?": enam bulan terakhir, satu kotak per bulan.
+class KetepatanBayar extends StatelessWidget {
+  final List<Tagihan> semua;
+  final String bulanIni;
+  const KetepatanBayar(this.semua, {super.key, required this.bulanIni});
+
+  @override
+  Widget build(BuildContext context) {
+    final bulan = bulanTerakhir(bulanIni, 6);
+    final per = {for (final t in semua) t.bulan: t};
+    final isi = [for (final b in bulan) (namaBulanPendek(b).split(' ').first, per[b] == null ? null : ketepatan(per[b]!))];
+    final selesai = isi.where((e) => e.$2 != null && e.$2 != Ketepatan.belum).length;
+    final tepat = isi.where((e) => e.$2 == Ketepatan.tepat).length;
+    return KCard.col([
+      const H3('Ketepatan bayar, 6 bulan terakhir'),
+      Muted(selesai == 0 ? 'Belum ada tagihan yang selesai dibayar.' : 'Tepat waktu $tepat dari $selesai tagihan yang sudah dibayar.'),
+      const SizedBox(height: 2),
+      StripKetepatan(bulan: isi),
+    ]);
+  }
 }

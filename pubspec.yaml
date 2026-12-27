@@ -25,6 +25,7 @@ dependencies:
   url_launcher: ^6.3.3
   pdf: ^3.14.0
   printing: ^6.0.0
+  flutter_svg: ^2.6.0
 
 dev_dependencies:
   flutter_test:
@@ -33,6 +34,9 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Ilustrasi orisinal KosKita (SVG), digambar untuk aplikasi ini.
+  assets:
+    - assets/ilustrasi/
   # Plus Jakarta Sans (SIL Open Font License 1.1), sama dengan font prototype. Dibundel supaya tidak perlu internet.
   fonts:
     - family: PlusJakartaSans

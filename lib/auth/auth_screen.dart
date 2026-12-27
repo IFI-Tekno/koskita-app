@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/ilustrasi.dart';
 import '../core/logic.dart';
 import '../core/models.dart';
 import '../core/repo.dart';
@@ -95,7 +96,7 @@ class _AuthScreenState extends State<AuthScreen> {
               children: [
                 Expanded(
                   child: _KartuPeran(
-                    ikon: Icons.home_work_outlined,
+                    gambar: Gambar.peranPemilik,
                     judul: 'Pemilik kos',
                     sub: 'Atur kamar dan tagihan, cek pembayaran.',
                     aktif: peran == Peran.pemilik,
@@ -105,7 +106,7 @@ class _AuthScreenState extends State<AuthScreen> {
                 const SizedBox(width: 10),
                 Expanded(
                   child: _KartuPeran(
-                    ikon: Icons.person_outline,
+                    gambar: Gambar.peranPenyewa,
                     judul: 'Penyewa',
                     sub: 'Bayar tagihan dan simpan bukti.',
                     aktif: peran == Peran.penyewa,
@@ -136,12 +137,12 @@ class _AuthScreenState extends State<AuthScreen> {
 }
 
 class _KartuPeran extends StatelessWidget {
-  final IconData ikon;
+  final Gambar gambar;
   final String judul;
   final String sub;
   final bool aktif;
   final VoidCallback onTap;
-  const _KartuPeran({required this.ikon, required this.judul, required this.sub, required this.aktif, required this.onTap});
+  const _KartuPeran({required this.gambar, required this.judul, required this.sub, required this.aktif, required this.onTap});
 
   @override
   Widget build(BuildContext context) => GestureDetector(
@@ -158,10 +159,11 @@ class _KartuPeran extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(ikon, color: K.accent),
+              Ilustrasi(gambar, height: 58),
               const Spacer(),
-              Icon(aktif ? Icons.check_circle : Icons.circle_outlined, size: 20, color: aktif ? K.accent : K.line),
+              Icon(aktif ? Icons.check_circle : Icons.circle_outlined, size: 20, color: aktif ? K.accent : K.stepOff),
             ],
           ),
           const SizedBox(height: 10),

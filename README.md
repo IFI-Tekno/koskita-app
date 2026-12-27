@@ -108,3 +108,16 @@ Denda tidak disimpan; dihitung saat dibaca: `maks(0, hari terlambat − masa ten
 - Lupa kata sandi tidak tersedia: akun memakai nomor WA, sedangkan reset kata sandi Firebase dikirim lewat email.
 - Kamera diuji di HP sungguhan (kamera emulator hanya simulasi).
 - Foto disimpan di Firestore karena Cloud Storage for Firebase butuh paket Blaze.
+
+
+## Pembaruan tampilan (intro, ilustrasi, diagram)
+
+Setelah menarik versi terbaru:
+
+```
+flutter pub get
+dart run tool/setup_android.dart   # sekali lagi, untuk layar pembuka (splash) hijau
+flutter run
+```
+
+Intro hanya tampil sekali. Untuk melihatnya lagi, hapus data aplikasi KosKita di pengaturan HP (atau uninstal lalu pasang ulang).

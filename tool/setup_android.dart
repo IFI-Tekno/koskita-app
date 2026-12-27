@@ -92,6 +92,36 @@ void main() {
       stdout.writeln('✓ settings.gradle.kts (AGP sudah cukup baru)');
     }
   }
+  // ---------- Layar pembuka (splash) hijau KosKita ----------
+  final res = 'android/app/src/main/res';
+  Directory('$res/values').createSync(recursive: true);
+  File('$res/values/koskita_colors.xml').writeAsStringSync(
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="koskita_hijau">#1F5E4A</color>\n</resources>\n',
+  );
+  const latar = '''<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/koskita_hijau" />
+</layer-list>
+''';
+  for (final dir in ['drawable', 'drawable-v21']) {
+    final f = File('$res/$dir/launch_background.xml');
+    if (f.parent.existsSync()) f.writeAsStringSync(latar);
+  }
+  // Android 12 ke atas memakai splash bawaan sistem: warnai latarnya juga.
+  Directory('$res/values-v31').createSync(recursive: true);
+  File('$res/values-v31/styles.xml').writeAsStringSync('''<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowSplashScreenBackground">@color/koskita_hijau</item>
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+    <style name="NormalTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">?android:colorBackground</item>
+    </style>
+</resources>
+''');
+  stdout.writeln('✓ splash hijau KosKita');
+
   stdout.writeln('\nSelesai. Lanjutkan dengan: flutterfire configure');
 }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'format.dart';
+import 'ilustrasi.dart';
 import 'models.dart';
 import 'theme.dart';
 
@@ -571,15 +572,10 @@ class EmptyState extends StatelessWidget {
   const EmptyState({super.key, required this.icon, required this.title, required this.sub, this.action});
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 16),
+    padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
     child: Column(
       children: gap([
-        Container(
-          width: 64,
-          height: 64,
-          decoration: const BoxDecoration(color: K.accentSoft, shape: BoxShape.circle),
-          child: Icon(icon, size: 28, color: K.accent),
-        ),
+        const Ilustrasi(Gambar.kosong, height: 110),
         Text(
           title,
           textAlign: TextAlign.center,
@@ -677,6 +673,7 @@ class KChoice<T> extends StatelessWidget {
   final String? subtitle;
   final String? trailing;
   final bool enabled;
+  final Widget? gambar;
   const KChoice({
     super.key,
     required this.value,
@@ -686,6 +683,7 @@ class KChoice<T> extends StatelessWidget {
     this.subtitle,
     this.trailing,
     this.enabled = true,
+    this.gambar,
   });
 
   @override
@@ -711,6 +709,7 @@ class KChoice<T> extends StatelessWidget {
                 child: Icon(on ? Icons.radio_button_checked : Icons.radio_button_unchecked, size: 20, color: on ? K.accent : K.muted),
               ),
               const SizedBox(width: 12),
+              if (gambar != null) ...[gambar!, const SizedBox(width: 12)],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1048,3 +1047,32 @@ Future<T?> buka<T>(BuildContext context, Widget page) => Navigator.of(context).p
 
 /// Kembali ke layar utama (tab) setelah alur selesai.
 void keAwal(BuildContext context) => Navigator.of(context).popUntil((r) => r.isFirst);
+
+/// Lembar bawah tanda berhasil (ilustrasi, judul, keterangan, satu tombol). Selesai ditutup lewat tombolnya.
+Future<void> lembarBerhasil(BuildContext context, {required Gambar gambar, required String judul, required String isi, String tombol = 'Selesai'}) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isDismissible: false,
+      enableDrag: false,
+      backgroundColor: K.surface,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
+      builder: (ctx) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(child: Ilustrasi(gambar, height: 150)),
+              const SizedBox(height: 16),
+              Text(judul, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, letterSpacing: -.3)),
+              const SizedBox(height: 6),
+              Muted(isi),
+              const SizedBox(height: 18),
+              KButton.primary(tombol, onPressed: () => Navigator.pop(ctx)),
+            ],
+          ),
+        ),
+      ),
+    );

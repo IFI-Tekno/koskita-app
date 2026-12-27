@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 200">
+  <ellipse cx="140" cy="184" rx="112" ry="11" fill="#E4EFE5"/>
+  <path d="M56 140 C 96 70, 170 150, 214 74" fill="none" stroke="#D3C8AE" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+  <!-- rumah ibu kos -->
+  <path d="M176 112 l40 -28 l40 28z" fill="#C9785A" stroke="#1C1C1A" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="184" y="112" width="64" height="70" fill="#FBF6EA" stroke="#1C1C1A" stroke-width="2.5"/>
+  <rect x="206" y="144" width="20" height="38" rx="2" fill="#1F5E4A" stroke="#1C1C1A" stroke-width="2.2"/>
+  <rect x="192" y="120" width="14" height="14" fill="#2F4858" stroke="#1C1C1A" stroke-width="2"/>
+  <rect x="226" y="120" width="14" height="14" fill="#2F4858" stroke="#1C1C1A" stroke-width="2"/>
+  <!-- pesawat kertas -->
+  <g transform="rotate(-18 150 100)">
+    <path d="M118 96 l64 -26 l-22 54 l-12 -18z" fill="#fff" stroke="#1C1C1A" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M148 106 l34 -36 l-30 40z" fill="#CFE0D3" stroke="#1C1C1A" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+  <!-- amplop di awal -->
+  <rect x="30" y="132" width="52" height="38" rx="5" fill="#FBF6EA" stroke="#1C1C1A" stroke-width="2.4"/>
+  <path d="M30 136 l26 18 l26 -18" fill="none" stroke="#1C1C1A" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="74" cy="132" r="10" fill="#1F5E4A" stroke="#F8F9F4" stroke-width="3"/>
+  <path d="M69 132 l3.5 3.5 l6 -7" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
